@@ -33,6 +33,16 @@ Installable APKs for **PlayUpdater**, which makes Google Play actually check for
 5. Recommended: set battery usage for **PlayUpdater** and **Play Store** to **Unrestricted**.
 6. Tap **Check for updates now** to test it. Keep Play Store's own auto-update enabled too.
 
+**If Play Protect says "App blocked to protect your device"**
+
+Android 16 blocks browser-downloaded APKs that declare an accessibility service or other sensitive permissions, often with only an **OK** button and no "Install anyway". That is Play Protect doing its job for any self-signed sideloaded app — it is not a hash mismatch and does not mean the file is corrupted. Pick one way past it:
+
+- **PC / adb (cleanest):** enable USB debugging and run `adb install -r PlayUpdater-1.1.0.apk`. If adb is also blocked, run `adb shell settings put global verifier_verify_adb_installs 0`, install, then set it back to `1`.
+- **Phone only:** open **Play Store → profile icon → Play Protect → gear icon**, turn off **Scan apps with Play Protect** (also turn off **Enhanced fraud protection** / **Financial fraud protection** if your region lists either). Install the APK again from your browser or Files app. Once installed, turn those protections back on. Android may re-enable scanning on its own after a while.
+- Some phones show **More details → Install anyway** behind the warning; if yours only shows **OK**, use one of the options above.
+
+The app declares `BIND_ACCESSIBILITY_SERVICE` (to tap **Update all** in Play Store) and `REQUEST_INSTALL_PACKAGES` (for its own verified in-place updates), which is why the browser install is blocked. Future in-app updates come from PlayUpdater itself rather than the browser; if Play Protect blocks one of those too, the same steps apply.
+
 **With adb**
 
 ```powershell
