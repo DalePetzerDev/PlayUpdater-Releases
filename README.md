@@ -14,8 +14,8 @@ Installable APKs for **PlayUpdater**, which makes Google Play actually check for
 | | |
 | --- | --- |
 | File | `PlayUpdater-1.1.0.apk` |
-| Size | 4.9 MB (5,110,443 bytes) |
-| SHA-256 | `1c9607c7c6e308a2e44e38e413763318aedb44fdfb777378208fdeb2de2f5dab` |
+| Size | 4.9 MB (5,111,471 bytes) |
+| SHA-256 | `f1c8dbe2f5cf6fd34c8f79cf29cf18ea68e15cb5f353c2482b0cece0b33482df` |
 | Package | `com.dale.playupdater` |
 | Version | 1.1.0 (versionCode 2) |
 | Android | 16+ (minSdk 36, targetSdk 36) |
@@ -43,7 +43,7 @@ Verify the download:
 
 ```powershell
 Get-FileHash PlayUpdater-1.1.0.apk -Algorithm SHA256
-# 1C9607C7C6E308A2E44E38E413763318AEDB44FDFB777378208FDEB2DE2F5DAB
+# F1C8DBE2F5CF6FD34C8F79CF29CF18EA68E15CB5F353C2482B0CECE0B33482DF
 ```
 
 ### What it does
